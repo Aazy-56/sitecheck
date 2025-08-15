@@ -1,0 +1,1790 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zekitales | Elevate Your Digital Presence</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #000000;
+            --primary-dark: #000000;
+            --secondary: #f59e0b;
+            --dark: #1e293b;
+            --light: #f8fafc;
+            --gray: #64748b;
+            --gray-light: #e2e8f0;
+            --success: #10b981;
+            --error: #ef4444;
+            --radius: 0.5rem;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--dark);
+            line-height: 1.6;
+            background-color: var(--light);
+            overflow-x: hidden;
+        }
+
+        .page-section {
+            display: none;
+        }
+
+        .page-section.active {
+            display: block;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 100;
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        header.scrolled {
+            padding: 0.5rem 0;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+            transition: var(--transition);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo-icon {
+            width: 2.5rem;
+            height: 2.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: var(--primary);
+            color: white;
+            border-radius: 50%;
+            font-weight: 700;
+            font-size: 1.25rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            font-weight: 500;
+            position: relative;
+            transition: var(--transition);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--primary);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .nav-cta {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.75rem 1.5rem;
+            border-radius: var(--radius);
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+            white-space: nowrap;
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+            border: 2px solid var(--primary);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-dark);
+            border-color: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--primary);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: var(--shadow);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--dark);
+            padding: 0.5rem;
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 10rem 0 4rem;
+            position: relative;
+            overflow: hidden;
+            margin-top: 80px;
+        }
+
+        .hero-content {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 1.5rem;
+            max-width: 600px;
+        }
+
+        .hero-title {
+            font-size: 3.5rem;
+            margin-bottom: 0.5rem;
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero-title span {
+            color: var(--primary);
+            position: relative;
+        }
+
+        .hero-title span::after {
+            content: '';
+            position: absolute;
+            bottom: 5px;
+            left: 0;
+            width: 100%;
+            height: 10px;
+            background-color: rgba(0, 0, 0, 0.2);
+            z-index: -1;
+        }
+
+        .hero-text {
+            font-size: 1.1rem;
+            color: var(--gray);
+            margin-bottom: 0.5rem;
+            animation: fadeInUp 1s ease 0.2s both;
+        }
+
+        .hero-cta {
+            display: flex;
+            gap: 1rem;
+            animation: fadeInUp 1s ease 0.4s both;
+        }
+
+        .hero-image {
+            position: absolute;
+            right: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 45%;
+            max-width: 500px;
+            animation: fadeInRight 1s ease 0.6s both;
+        }
+
+        .hero-image img {
+            width: 100%;
+            height: auto;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-lg);
+        }
+        .nav-cta .btn-primary {
+            color: white !important;
+        }
+
+        /* Features Section */
+        .section {
+            padding: 5rem 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--gray);
+            max-width: 600px;
+            margin: 0 auto 3rem;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .feature-card {
+            background-color: white;
+            border-radius: var(--radius);
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .feature-icon {
+            width: 3.5rem;
+            height: 3.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: rgba(0, 0, 0, 0.1);
+            color: var(--primary);
+            border-radius: 50%;
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .feature-title {
+            font-size: 1.25rem;
+            margin-bottom: 1rem;
+        }
+
+        .feature-text {
+            color: var(--gray);
+        }
+
+        /* Technologies Section */
+        .technologies-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 3rem;
+        }
+
+        .technology-category {
+            background-color: white;
+            border-radius: var(--radius);
+            padding: 2rem;
+            box-shadow: var(--shadow);
+        }
+
+        .category-title {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 2px solid var(--gray-light);
+            color: var(--primary);
+        }
+
+        .technology-items {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .technology-card {
+            background-color: var(--light);
+            border-radius: var(--radius);
+            padding: 1.5rem;
+            transition: var(--transition);
+        }
+
+        .technology-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow);
+        }
+
+        .tech-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.75rem;
+        }
+
+        .tech-header h4 {
+            font-size: 1.1rem;
+            color: var(--dark);
+        }
+
+        .tech-progress {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            position: relative;
+        }
+
+        .progress-bar {
+            width: 60px;
+            height: 8px;
+            background-color: var(--gray-light);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .progress-bar::before {
+            content: '';
+            display: block;
+            height: 100%;
+            width: var(--progress);
+            background-color: var(--primary);
+            border-radius: 4px;
+        }
+
+        .tech-progress span {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .tech-description {
+            font-size: 0.9rem;
+            color: var(--gray);
+        }    
+
+        /* About Section */
+        .about-section {
+            display: flex;
+            align-items: center;
+            gap: 4rem;
+        }
+
+        .about-image {
+            flex: 1;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .about-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .about-content {
+            flex: 1;
+        }
+
+        .about-title {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .about-text {
+            color: var(--gray);
+            margin-bottom: 1.5rem;
+        }
+
+        .about-features {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .about-feature {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+
+        .about-feature-icon {
+            width: 2.5rem;
+            height: 2.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: var(--primary);
+            color: white;
+            border-radius: var(--radius);
+            font-size: 1rem;
+        }
+
+        .about-feature-content h4 {
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .about-feature-content p {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        /* CTA Section */
+        .cta {
+            background-color: var(--primary);
+            color: white;
+            text-align: center;
+            padding: 5rem 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: radial-gradient(rgba(255, 255, 255, 0.1) 1px, transparent 1px);
+            background-size: 20px 20px;
+            opacity: 0.2;
+        }
+
+        .cta-title {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            position: relative;
+        }
+
+        .cta-text {
+            max-width: 600px;
+            margin: 0 auto 2rem;
+            opacity: 0.9;
+            position: relative;
+        }
+
+        .cta-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            position: relative;
+        }
+
+        .btn-white {
+            background-color: white;
+            color: var(--primary);
+            border: 2px solid white;
+        }
+
+        .btn-white:hover {
+            background-color: transparent;
+            color: white;
+        }
+
+        .btn-transparent {
+            background-color: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .btn-transparent:hover {
+            background-color: white;
+            color: var(--primary);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 4rem 0 2rem;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            display: inline-block;
+        }
+
+        .footer-text {
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 1.5rem;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .social-link {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            transition: var(--transition);
+        }
+
+        .social-link:hover {
+            background-color: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        .footer-title {
+            font-size: 1.125rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+            padding-bottom: 0.75rem;
+        }
+
+        .footer-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 2px;
+            background-color: var(--primary);
+        }
+
+        .footer-links {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.7);
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: white;
+            padding-left: 5px;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 2rem;
+            text-align: center;
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 0.875rem;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInRight {
+            from {
+                opacity: 0;
+                transform: translateX(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        /* Mobile Menu */
+        .mobile-menu {
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: 80%;
+            max-width: 320px;
+            height: 100vh;
+            background-color: white;
+            box-shadow: -5px 0 15px rgba(0, 0, 0, 0.1);
+            z-index: 1000;
+            transition: var(--transition);
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .mobile-menu.active {
+            right: 0;
+        }
+
+        .mobile-menu-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .mobile-menu-links {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .mobile-menu-links a {
+            padding: 0.75rem 0;
+            border-bottom: 1px solid var(--gray-light);
+            font-weight: 500;
+        }
+
+        .mobile-menu-cta {
+            margin-top: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            padding-bottom: 2rem;
+        }
+
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 999;
+            opacity: 0;
+            pointer-events: none;
+            transition: var(--transition);
+        }
+
+        .overlay.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        /* Active Link Styling */
+        .active-link {
+            color: var(--primary) !important;
+            font-weight: 600 !important;
+        }
+        .active-link::after {
+            width: 100% !important;
+        }
+
+        /* Initial Load Styles */
+        body.initializing {
+            overflow: hidden;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .hero-image {
+                width: 45%;
+            }
+            
+            .about-section {
+                flex-direction: column;
+                gap: 2rem;
+            }
+            
+            .about-image, .about-content {
+                flex: none;
+                width: 100%;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links, .nav-cta {
+                display: none;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .hero {
+                padding: 8rem 0 3rem;
+                text-align: center;
+                margin-top: 70px;
+            }
+
+            .hero-content {
+                align-items: center;
+                max-width: 100%;
+            }
+
+            .hero-title {
+                font-size: 2.5rem;
+            }
+
+            .hero-image {
+                position: relative;
+                width: 100%;
+                max-width: 100%;
+                transform: none;
+                margin-top: 2rem;
+                top: auto;
+                right: auto;
+                animation: fadeInUp 1s ease 0.6s both;
+            }
+
+            .hero-cta {
+                justify-content: center;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .cta-title {
+                font-size: 2rem;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .navbar {
+                padding: 0.75rem 0;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-title {
+                font-size: 2rem;
+            }
+
+            .section {
+                padding: 3rem 0;
+            }
+
+            .feature-card {
+                padding: 1.5rem;
+            }
+            
+            .about-features {
+                grid-template-columns: 1fr;
+            }
+
+            .hero {
+                padding: 7rem 0 2rem;
+            }
+
+            .hero-cta {
+                flex-direction: column;
+                width: 100%;
+            }
+
+            .hero-cta .btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header id="header">
+        <div class="container">
+            <nav class="navbar">
+                <a href="#" class="logo" data-section="home">
+                    <span class="logo-icon">Z</span>
+                </a>
+                
+                <div class="nav-links">
+                    <a href="#" data-section="home">Home</a>
+                    <a href="#" data-section="features">Services</a>
+                    <a href="#" data-section="technologies">Technologies</a>
+                    <a href="#" data-section="about">About</a>
+                    <a href="#" data-section="contact">Contact</a>
+                </div>
+                
+                <div class="nav-cta">
+                    <a href="#" class="btn btn-primary" data-section="contact">Get Started</a>
+                </div>
+                
+                <button class="mobile-menu-btn" id="mobileMenuBtn">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Mobile Menu -->
+    <div class="overlay" id="overlay"></div>
+    <div class="mobile-menu" id="mobileMenu">
+        <div class="mobile-menu-header">
+            <a href="#" class="logo" data-section="home">
+                <span class="logo-icon">Z</span>
+            </a>
+            <button id="closeMobileMenu"><i class="fas fa-times"></i></button>
+        </div>
+        
+        <div class="mobile-menu-links">
+            <a href="#" data-section="home">Home</a>
+            <a href="#" data-section="features">Services</a>
+            <a href="#" data-section="technologies">Technologies</a>
+            <a href="#" data-section="about">About</a>
+            <a href="#" data-section="contact">Contact</a>
+        </div>
+        
+        <div class="mobile-menu-cta">
+            <a href="#" class="btn btn-primary" data-section="contact">Get Started</a>
+        </div>
+    </div>
+
+    <!-- Hero Section (Only shows on home) -->
+    <section class="hero" id="hero-section">
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-title">Elevate Your <span>Digital Presence</span></h1>
+                <p class="hero-text">We create stunning, high-performance websites and digital experiences that help your business stand out and grow in the competitive online landscape.</p>
+                <div class="hero-cta">
+                    <a href="#" class="btn btn-primary" data-section="contact">Get Started</a>
+                    <a href="#" class="btn btn-outline" data-section="about">Learn More</a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Digital design workspace">
+            </div>
+        </div>
+    </section>
+
+    <!-- Home Page Content -->
+    <div id="home" class="page-section">
+        <!-- Features Section -->
+        <section class="section">
+            <div class="container">
+                <h2 class="section-title">Our Core Services</h2>
+                <p class="section-subtitle">We combine innovative design with cutting-edge technology to deliver exceptional results</p>
+                
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-magic"></i>
+                        </div>
+                        <h3 class="feature-title">Website Design & Development</h3>
+                        <p class="feature-text">Custom websites tailored to your brand with responsive design and optimal performance.</p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-bolt"></i>
+                        </div>
+                        <h3 class="feature-title">Frontend Development</h3>
+                        <p class="feature-text">HTML, CSS, JavaScript, Next.js, and C/C++ for interactive and performant user interfaces.</p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-mobile-alt"></i>
+                        </div>
+                        <h3 class="feature-title">Backend Development</h3>
+                        <p class="feature-text">Node.js and MongoDB solutions for robust, scalable server-side applications.</p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fab fa-wordpress"></i>
+                        </div>
+                        <h3 class="feature-title">WordPress Development</h3>
+                        <p class="feature-text">Custom themes, plugins, and optimizations for the world's most popular CMS.</p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-pencil-ruler"></i>
+                        </div>
+                        <h3 class="feature-title">UI/UX Design</h3>
+                        <p class="feature-text">User-centered designs that enhance usability and create engaging experiences.</p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-lock"></i>
+                        </div>
+                        <h3 class="feature-title">PHP & SQL Development</h3>
+                        <p class="feature-text">Dynamic web applications with PHP and efficient database solutions with SQL.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Technologies Page Content -->
+    <div id="technologies" class="page-section">
+        <section class="section">
+            <div class="container">
+                <h2 class="section-title">Our Technology Stack</h2>
+                <p class="section-subtitle">We work with cutting-edge technologies to deliver high-quality solutions</p>
+                
+                <div class="technologies-grid">
+                    <!-- Frontend Technologies -->
+                    <div class="technology-category">
+                        <h3 class="category-title">Frontend Technologies</h3>
+                        <div class="technology-items">
+                            <div class="technology-card">
+                                <div class="tech-header">
+                                    <h4>HTML5</h4>
+                                    <div class="tech-progress" style="--progress: 95%">
+                                        <div class="progress-bar"></div>
+                                        <span>95%</span>
+                                    </div>
+                                </div>
+                                <p class="tech-description">Markup and modern web standards</p>
+                            </div>
+                            
+                            <div class="technology-card">
+                                <div class="tech-header">
+                                    <h4>JavaScript</h4>
+                                    <div class="tech-progress" style="--progress: 95%">
+                                        <div class="progress-bar"></div>
+                                        <span>95%</span>
+                                    </div>
+                                </div>
+                                <p class="tech-description">Modern ES6+ JavaScript for interactive web applications</p>
+                            </div>
+                            
+                            <div class="technology-card">
+                                <div class="tech-header">
+                                    <h4>React</h4>
+                                    <div class="tech-progress" style="--progress: 92%">
+                                        <div class="progress-bar"></div>
+                                        <span>92%</span>
+                                    </div>
+                                </div>
+                                <p class="tech-description">Component-based UI library for dynamic interfaces</p>
+                            </div>
+                            
+                            <div class="technology-card">
+                                <div class="tech-header">
+                                    <h4>CSS3</h4>
+                                    <div class="tech-progress" style="--progress: 92%">
+                                        <div class="progress-bar"></div>
+                                        <span>92%</span>
+                                    </div>
+                                </div>
+                                <p class="tech-description">Advanced styling with animations and responsive designs</p>
+                            </div>
+                            
+                            <div class="technology-card">
+                                <div class="tech-header">
+                                    <h4>TypeScript</h4>
+                                    <div class="tech-progress" style="--progress: 83%">
+                                        <div class="progress-bar"></div>
+                                        <span>83%</span>
+                                    </div>
+                                </div>
+                                <p class="tech-description">Type-safe JavaScript for large-scale applications</p>
+                            </div>
+                            
+                            <div class="technology-card">
+                                <div class="tech-header">
+                                    <h4>Tailwind CSS</h4>
+                                    <div class="tech-progress" style="--progress: 90%">
+                                        <div class="progress-bar"></div>
+                                        <span>90%</span>
+                                    </div>
+                                </div>
+                                <p class="tech-description">Utility-first CSS framework for rapid development</p>
+                            </div>
+                            
+                            <div class="technology-card">
+                                <div class="tech-header">
+                                    <h4>Next.js</h4>
+                                    <div class="tech-progress" style="--progress: 90%">
+                                        <div class="progress-bar"></div>
+                                        <span>90%</span>
+                                    </div>
+                                </div>
+                                <p class="tech-description">React framework for production-ready applications</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Backend Technologies -->
+                    <div class="technology-category">
+                        <h3 class="category-title">Backend Technologies</h3>
+                        <div class="technology-items">
+                            <div class="technology-card">
+                                <div class="tech-header">
+                                    <h4>Node.js</h4>
+                                    <div class="tech-progress" style="--progress: 87%">
+                                        <div class="progress-bar"></div>
+                                        <span>87%</span>
+                                    </div>
+                                </div>
+                                <p class="tech-description">Server-side JavaScript runtime environment</p>
+                            </div>
+                            
+                            <div class="technology-card">
+                                <div class="tech-header">
+                                    <h4>SQL</h4>
+                                    <div class="tech-progress" style="--progress: 85%">
+                                        <div class="progress-bar"></div>
+                                        <span>85%</span>
+                                    </div>
+                                </div>
+                                <p class="tech-description">Relational database management and queries</p>
+                            </div>
+                            
+                            <div class="technology-card">
+                                <div class="tech-header">
+                                    <h4>MongoDB</h4>
+                                    <div class="tech-progress" style="--progress: 92%">
+                                        <div class="progress-bar"></div>
+                                        <span>92%</span>
+                                    </div>
+                                </div>
+                                <p class="tech-description">NoSQL database for flexible data storage</p>
+                            </div>
+                            
+                            <div class="technology-card">
+                                <div class="tech-header">
+                                    <h4>Python</h4>
+                                    <div class="tech-progress" style="--progress: 92%">
+                                        <div class="progress-bar"></div>
+                                        <span>92%</span>
+                                    </div>
+                                </div>
+                                <p class="tech-description">Versatile programming for web and AI applications</p>
+                            </div>
+                            
+                            <div class="technology-card">
+                                <div class="tech-header">
+                                    <h4>PHP</h4>
+                                    <div class="tech-progress" style="--progress: 85%">
+                                        <div class="progress-bar"></div>
+                                        <span>85%</span>
+                                    </div>
+                                </div>
+                                <p class="tech-description">Server-side scripting for web development</p>
+                            </div>
+                            
+                            <div class="technology-card">
+                                <div class="tech-header">
+                                    <h4>Java</h4>
+                                    <div class="tech-progress" style="--progress: 80%">
+                                        <div class="progress-bar"></div>
+                                        <span>80%</span>
+                                    </div>
+                                </div>
+                                <p class="tech-description">Enterprise-level application development</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- System Programming -->
+                    <div class="technology-category">
+                        <h3 class="category-title">System Programming</h3>
+                        <div class="technology-items">
+                            <div class="technology-card">
+                                <div class="tech-header">
+                                    <h4>C</h4>
+                                    <div class="tech-progress" style="--progress: 78%">
+                                        <div class="progress-bar"></div>
+                                        <span>78%</span>
+                                    </div>
+                                </div>
+                                <p class="tech-description">Low-level programming for system applications</p>
+                            </div>
+                            
+                            <div class="technology-card">
+                                <div class="tech-header">
+                                    <h4>C++</h4>
+                                    <div class="tech-progress" style="--progress: 80%">
+                                        <div class="progress-bar"></div>
+                                        <span>80%</span>
+                                    </div>
+                                </div>
+                                <p class="tech-description">Object-oriented programming for performance-critical apps</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- CMS & Frameworks -->
+                    <div class="technology-category">
+                        <h3 class="category-title">CMS & Frameworks</h3>
+                        <div class="technology-items">
+                            <div class="technology-card">
+                                <div class="tech-header">
+                                    <h4>WordPress</h4>
+                                    <div class="tech-progress" style="--progress: 88%">
+                                        <div class="progress-bar"></div>
+                                        <span>88%</span>
+                                    </div>
+                                </div>
+                                <p class="tech-description">Custom themes and plugin development</p>
+                            </div>
+                            
+                            <div class="technology-card">
+                                <div class="tech-header">
+                                    <h4>Custom CMS</h4>
+                                    <div class="tech-progress" style="--progress: 85%">
+                                        <div class="progress-bar"></div>
+                                        <span>85%</span>
+                                    </div>
+                                </div>
+                                <p class="tech-description">Tailored content management solutions</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Design & UX -->
+                    <div class="technology-category">
+                        <h3 class="category-title">Design & UX</h3>
+                        <div class="technology-items">
+                            <div class="technology-card">
+                                <div class="tech-header">
+                                    <h4>UI/UX Design</h4>
+                                    <div class="tech-progress" style="--progress: 90%">
+                                        <div class="progress-bar"></div>
+                                        <span>90%</span>
+                                    </div>
+                                </div>
+                                <p class="tech-description">User-centered design and experience optimization</p>
+                            </div>
+                            
+                            <div class="technology-card">
+                                <div class="tech-header">
+                                    <h4>Wireframing</h4>
+                                    <div class="tech-progress" style="--progress: 85%">
+                                        <div class="progress-bar"></div>
+                                        <span>85%</span>
+                                    </div>
+                                </div>
+                                <p class="tech-description">Information architecture and user flow design</p>
+                            </div>
+                            
+                            <div class="technology-card">
+                                <div class="tech-header">
+                                    <h4>Figma</h4>
+                                    <div class="tech-progress" style="--progress: 92%">
+                                        <div class="progress-bar"></div>
+                                        <span>92%</span>
+                                    </div>
+                                </div>
+                                <p class="tech-description">Collaborative design and prototyping</p>
+                            </div>
+                            
+                            <div class="technology-card">
+                                <div class="tech-header">
+                                    <h4>Adobe Creative Suite</h4>
+                                    <div class="tech-progress" style="--progress: 85%">
+                                        <div class="progress-bar"></div>
+                                        <span>85%</span>
+                                    </div>
+                                </div>
+                                <p class="tech-description">Professional design and graphics tools</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- AI & Automation -->
+                    <div class="technology-category">
+                        <h3 class="category-title">AI & Automation</h3>
+                        <div class="technology-items">
+                            <div class="technology-card">
+                                <div class="tech-header">
+                                    <h4>AI Chatbots</h4>
+                                    <div class="tech-progress" style="--progress: 85%">
+                                        <div class="progress-bar"></div>
+                                        <span>85%</span>
+                                    </div>
+                                </div>
+                                <p class="tech-description">Intelligent conversational interfaces</p>
+                            </div>
+                            
+                            <div class="technology-card">
+                                <div class="tech-header">
+                                    <h4>Machine Learning</h4>
+                                    <div class="tech-progress" style="--progress: 80%">
+                                        <div class="progress-bar"></div>
+                                        <span>80%</span>
+                                    </div>
+                                </div>
+                                <p class="tech-description">Predictive models and data analysis</p>
+                            </div>
+                            
+                            <div class="technology-card">
+                                <div class="tech-header">
+                                    <h4>AI Agents</h4>
+                                    <div class="tech-progress" style="--progress: 80%">
+                                        <div class="progress-bar"></div>
+                                        <span>80%</span>
+                                    </div>
+                                </div>
+                                <p class="tech-description">Automated intelligent task performers</p>
+                            </div>
+                            
+                            <div class="technology-card">
+                                <div class="tech-header">
+                                    <h4>Natural Language Processing</h4>
+                                    <div class="tech-progress" style="--progress: 75%">
+                                        <div class="progress-bar"></div>
+                                        <span>75%</span>
+                                    </div>
+                                </div>
+                                <p class="tech-description">Text analysis and understanding</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Services Page Content -->
+    <div id="features" class="page-section">
+        <section class="section">
+            <div class="container">
+                <h2 class="section-title">Our Services</h2>
+                <p class="section-subtitle">Comprehensive digital solutions tailored to your business needs</p>
+                
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-magic"></i>
+                        </div>
+                        <h3 class="feature-title">Website Design & Development</h3>
+                        <p class="feature-text">Custom websites tailored to your brand with responsive design and optimal performance.</p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-bolt"></i>
+                        </div>
+                        <h3 class="feature-title">Frontend Development</h3>
+                        <p class="feature-text">HTML, CSS, JavaScript, Next.js, and C/C++ for interactive and performant user interfaces.</p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-mobile-alt"></i>
+                        </div>
+                        <h3 class="feature-title">Backend Development</h3>
+                        <p class="feature-text">Node.js and MongoDB solutions for robust, scalable server-side applications.</p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fab fa-wordpress"></i>
+                        </div>
+                        <h3 class="feature-title">WordPress Development</h3>
+                        <p class="feature-text">Custom themes, plugins, and optimizations for the world's most popular CMS.</p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-pencil-ruler"></i>
+                        </div>
+                        <h3 class="feature-title">UI/UX Design</h3>
+                        <p class="feature-text">User-centered designs that enhance usability and create engaging experiences.</p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-lock"></i>
+                        </div>
+                        <h3 class="feature-title">PHP & SQL Development</h3>
+                        <p class="feature-text">Dynamic web applications with PHP and efficient database solutions with SQL.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Additional Services Content -->
+        <section class="section" style="background-color: #f8fafc;">
+            <div class="container">
+                <h2 class="section-title">Our Process</h2>
+                <p class="section-subtitle">How we deliver exceptional results for every project</p>
+                
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-lightbulb"></i>
+                        </div>
+                        <h3 class="feature-title">Discovery</h3>
+                        <p class="feature-text">We start by understanding your business goals, target audience, and project requirements.</p>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-tasks"></i>
+                        </div>
+                        <h3 class="feature-title">Planning</h3>
+                        <p class="feature-text">Strategizing project goals, timelines, and resources to ensure a smooth and successful execution.</p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-paint-brush"></i>
+                        </div>
+                        <h3 class="feature-title">Design</h3>
+                        <p class="feature-text">Creating wireframes and prototypes to visualize the user experience and interface.</p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-code"></i>
+                        </div>
+                        <h3 class="feature-title">Development</h3>
+                        <p class="feature-text">Building your digital product with clean, efficient, and maintainable code.</p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-vial"></i>
+                        </div>
+                        <h3 class="feature-title">Testing</h3>
+                        <p class="feature-text">Conducting thorough quality checks to identify and fix issues before the final launch.</p>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-rocket"></i>
+                        </div>
+                        <h3 class="feature-title">Launch</h3>
+                        <p class="feature-text">Deploying your project with thorough testing and performance optimization.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- About Us Page Content -->
+    <div id="about" class="page-section">
+        <section class="section">
+            <div class="container">
+                <h2 class="section-title">About Zekitales</h2>
+                <p class="section-subtitle">Our journey, values, and what makes us different</p>
+                
+                <div class="about-section">
+                    <div class="about-image">
+                        <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Our team">
+                    </div>
+                    <div class="about-content">
+                        <h3 class="about-title">Who We Are</h3>
+                        <p class="about-text">Zekitales is a digital solutions agency dedicated to creating exceptional web experiences that drive business growth. Founded in 2020, we've helped over 150 clients transform their digital presence.</p>
+                        <p class="about-text">Our team of expert developers, designers, and strategists work collaboratively to deliver solutions that are not just visually stunning, but also technically robust and results-driven.</p>
+                        
+                        <div class="about-features">
+                            <div class="about-feature">
+                                <div class="about-feature-icon">
+                                    <i class="fas fa-bullseye"></i>
+                                </div>
+                                <div class="about-feature-content">
+                                    <h4>Our Mission</h4>
+                                    <p>To empower businesses through innovative digital solutions that create real impact.</p>
+                                </div>
+                            </div>
+                            
+                            <div class="about-feature">
+                                <div class="about-feature-icon">
+                                    <i class="fas fa-eye"></i>
+                                </div>
+                                <div class="about-feature-content">
+                                    <h4>Our Vision</h4>
+                                    <p>To be the most trusted partner for businesses looking to thrive in the digital space.</p>
+                                </div>
+                            </div>
+                            
+                            <div class="about-feature">
+                                <div class="about-feature-icon">
+                                    <i class="fas fa-star"></i>
+                                </div>
+                                <div class="about-feature-content">
+                                    <h4>Our Values</h4>
+                                    <p>Innovation, integrity, and client success drive everything we do.</p>
+                                </div>
+                            </div>
+                            
+                            <div class="about-feature">
+                                <div class="about-feature-icon">
+                                    <i class="fas fa-users"></i>
+                                </div>
+                                <div class="about-feature-content">
+                                    <h4>Our Team</h4>
+                                    <p>Diverse experts united by passion for technology and design excellence.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" style="background-color: #f8fafc;">
+            <div class="container">
+                <h2 class="section-title">Why Choose Us</h2>
+                <p class="section-subtitle">What sets us apart from other digital agencies</p>
+                
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-medal"></i>
+                        </div>
+                        <h3 class="feature-title">Expertise</h3>
+                        <p class="feature-text">Our team combines years of experience with cutting-edge technical skills to deliver exceptional results.</p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-heart"></i>
+                        </div>
+                        <h3 class="feature-title">Passion</h3>
+                        <p class="feature-text">We genuinely care about our clients' success and pour our passion into every project we undertake.</p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-lightbulb"></i>
+                        </div>
+                        <h3 class="feature-title">Innovation</h3>
+                        <p class="feature-text">We stay ahead of industry trends to provide forward-thinking solutions that give you a competitive edge.</p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-handshake"></i>
+                        </div>
+                        <h3 class="feature-title">Partnership</h3>
+                        <p class="feature-text">We view every client relationship as a long-term partnership, not just a one-time transaction.</p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <h3 class="feature-title">Results</h3>
+                        <p class="feature-text">Our solutions are designed to deliver measurable business impact, not just aesthetic appeal.</p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-headset"></i>
+                        </div>
+                        <h3 class="feature-title">Support</h3>
+                        <p class="feature-text">We provide ongoing support and maintenance to ensure your digital assets continue to perform optimally.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Contact Page Content -->
+    <div id="contact" class="page-section">
+        <section class="cta">
+            <div class="container">
+                <h2 class="cta-title">Ready to Transform Your Business?</h2>
+                <p class="cta-text">Let's discuss how we can help you achieve your goals with a stunning, high-performance website tailored to your needs.</p>
+                <div class="cta-buttons">
+                    <a href="mailto:zekitales@gmail.com" class="btn btn-white">Email Us</a>
+                    <a href="tel:+923213995991" class="btn btn-transparent">Call Us</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="container">
+                <h2 class="section-title">Get In Touch</h2>
+                <p class="section-subtitle">We'd love to hear about your project</p>
+                
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <h3 class="feature-title">Email Us</h3>
+                        <p class="feature-text">zekitales@gmail.com</p>
+                        <a href="mailto:zekitales@gmail.com" class="btn btn-outline" style="margin-top: 1rem;">Send Message</a>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                        <h3 class="feature-title">Call Us</h3>
+                        <p class="feature-text">+92 321 3995991</p>
+                        <a href="tel:+923213995991" class="btn btn-outline" style="margin-top: 1rem;">Call Now</a>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <h3 class="feature-title">Location</h3>
+                        <p class="feature-text">Remote</p>
+                        <p class="feature-text">Available Worldwide</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <a href="#" class="footer-logo" data-section="home">Zekitales</a>
+                    <p class="footer-text">We create digital experiences that help businesses grow and thrive in the online world.</p>
+                    <div class="social-links">
+                        <a href="mailto:zekitales@gmail.com" class="social-link" title="Email">
+                            <i class="fas fa-envelope"></i>
+                        </a>
+                        <a href="https://x.com/zekitales" target="_blank" class="social-link" title="Follow us on X">
+                            <i class="fab fa-x-twitter"></i>
+                        </a>
+                        <a href="https://www.linkedin.com/in/zekitales/" target="_blank" class="social-link" title="LinkedIn">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                        <a href="https://www.instagram.com/zekitales/" target="_blank" class="social-link" title="Instagram">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="footer-col">
+                    <h4 class="footer-title">Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="#" data-section="home">Home</a></li>
+                        <li><a href="#" data-section="features">Services</a></li>
+                        <li><a href="#" data-section="technologies">Technologies</a></li>
+                        <li><a href="#" data-section="about">About</a></li>
+                        <li><a href="#" data-section="contact">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h4 class="footer-title">Services</h4>
+                    <ul class="footer-links">
+                        <li><a href="#" data-section="features">Website Design</a></li>
+                        <li><a href="#" data-section="features">Frontend Development</a></li>
+                        <li><a href="#" data-section="features">Backend Development</a></li>
+                        <li><a href="#" data-section="features">WordPress</a></li>
+                        <li><a href="#" data-section="features">UI/UX Design</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h4 class="footer-title">Contact</h4>
+                    <ul class="footer-links">
+                        <li><a href="mailto:zekitales@gmail.com">zekitales@gmail.com</a></li>
+                        <li><a href="tel:+923213995991">+92 321 3995991</a></li>
+                        <li><a href="#">Remote</a></li>
+                        <li><a href="#">Global</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2025 Zekitales. All rights reserved. Designed and Programmed by Azhan | <a href="#">Privacy Policy</a> | <a href="#">Terms of Service</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const closeMobileMenu = document.getElementById('closeMobileMenu');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const overlay = document.getElementById('overlay');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.add('active');
+            overlay.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        });
+        
+        closeMobileMenu.addEventListener('click', () => {
+            mobileMenu.classList.remove('active');
+            overlay.classList.remove('active');
+            document.body.style.overflow = '';
+        });
+        
+        overlay.addEventListener('click', () => {
+            mobileMenu.classList.remove('active');
+            overlay.classList.remove('active');
+            document.body.style.overflow = '';
+        });
+        
+        // Header Scroll Effect
+        const header = document.getElementById('header');
+        
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // Page Section Management
+        function showSection(sectionId) {
+            // Hide all page sections
+            document.querySelectorAll('.page-section').forEach(section => {
+                section.style.display = 'none';
+            });
+            
+            // Show the requested section
+            const targetSection = document.getElementById(sectionId);
+            if (targetSection) {
+                targetSection.style.display = 'block';
+            }
+            
+            // Handle hero section visibility
+            const heroSection = document.getElementById('hero-section');
+            if (heroSection) {
+                heroSection.style.display = sectionId === 'home' ? 'block' : 'none';
+            }
+            
+            // Update active link styling
+            document.querySelectorAll('[data-section]').forEach(link => {
+                if (link.getAttribute('data-section') === sectionId) {
+                    link.classList.add('active-link');
+                } else {
+                    link.classList.remove('active-link');
+                }
+            });
+            
+            // Close mobile menu if open
+            mobileMenu.classList.remove('active');
+            overlay.classList.remove('active');
+            document.body.style.overflow = '';
+            
+            // Update browser history
+            if (history.pushState) {
+                history.pushState({ section: sectionId }, '', `#${sectionId}`);
+            } else {
+                window.location.hash = sectionId;
+            }
+            
+            // Scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Handle navigation clicks
+        document.querySelectorAll('[data-section]').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const sectionId = this.getAttribute('data-section');
+                showSection(sectionId);
+            });
+        });
+
+        // Handle browser back/forward buttons
+        window.addEventListener('popstate', function(event) {
+            const hash = window.location.hash.substring(1);
+            const validSections = ['home', 'features', 'technologies', 'about', 'contact'];
+            
+            if (hash && validSections.includes(hash)) {
+                showSection(hash);
+            } else {
+                showSection('home');
+            }
+        });
+
+        // Initialize page based on URL hash
+        document.addEventListener('DOMContentLoaded', function() {
+            // Temporarily hide body to prevent flash
+            document.body.classList.add('initializing');
+            
+            // Hide all sections immediately
+            document.querySelectorAll('.page-section').forEach(section => {
+                section.style.display = 'none';
+            });
+            
+            // Hide hero section initially
+            const heroSection = document.getElementById('hero-section');
+            if (heroSection) {
+                heroSection.style.display = 'none';
+            }
+            
+            // Force scroll to top before showing content
+            window.scrollTo(0, 0);
+            
+            // Determine which section to show
+            const hash = window.location.hash.substring(1);
+            const validSections = ['home', 'features', 'technologies', 'about', 'contact'];
+            
+            if (hash && validSections.includes(hash)) {
+                showSection(hash);
+            } else {
+                showSection('home');
+            }
+            
+            // Remove initializing class after a small delay
+            setTimeout(() => {
+                document.body.classList.remove('initializing');
+            }, 100);
+        });
+    </script>
+</body>
+</html>
